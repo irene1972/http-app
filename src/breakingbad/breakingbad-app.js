@@ -5,8 +5,8 @@ const fetchImage=async()=>{
     const res=await fetch('https://dog.ceo/api/breeds/image/random');
     //console.log(res);
     const data=await res.json();
-    console.log(data);
-    console.log(data.message);
+    //console.log(data);
+    //console.log(data.message);
     return data;
 }
 
@@ -15,7 +15,7 @@ const fetchImage=async()=>{
  * @param {HTMLDivElement} element 
  */
 export const BreakingbadApp=async(element)=>{
-    console.log('hola mundo');
+    //console.log('hola mundo');
     document.querySelector('#app-title').innerHTML='Breakingbad App';
     element.innerHTML='Loading...';
 
