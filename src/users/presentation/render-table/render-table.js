@@ -32,10 +32,10 @@ export const renderTable=(element)=>{
         element.append(table);
 
         //TODO listeners a la table
-
-        let tableHTML='';
-        users.forEach(user=>{
-            tableHTML+=`
+    }
+    let tableHTML='';
+    users.forEach(user=>{
+    tableHTML+=`
             <tr>
                 <td>${user.id}</td>
                 <td>${user.balance}</td>
@@ -49,8 +49,8 @@ export const renderTable=(element)=>{
                 </td>
             </tr>
             `
-        });
-        table.querySelector('tbody').innerHTML=tableHTML;
-    }
+    });
+    table.querySelector('tbody').innerHTML=tableHTML;
+  
 
 }
