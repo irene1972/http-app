@@ -1,7 +1,18 @@
 import modalHTML from './render-modal.html?raw';
 import './render-modal.css';
 
-let modal;
+let modal, form;
+
+//TODO cargar usuario por id
+export const showModal=()=>{
+    modal?.classList.remove('hide-modal');
+}
+
+export const hideModal=()=>{
+    modal?.classList.add('hide-modal');
+
+    //TODO reset del formulario
+}
 
 /**
  * 
@@ -12,6 +23,20 @@ export const renderModal=(element)=>{
     modal=document.createElement('div');
     modal.innerHTML=modalHTML;
     modal.className='modal-container hide-modal';
+
+    form=modal.querySelector('form');
+
+    modal.addEventListener('click',(event)=>{
+        //console.log(event.target);
+        if(event.target.className === 'modal-container'){
+            hideModal();
+        };
+    });
+
+    form.addEventListener('submit',(event)=>{
+        event.preventDefault();
+        console.log('formulario enviado');
+    });
 
     element.append(modal);
 }
