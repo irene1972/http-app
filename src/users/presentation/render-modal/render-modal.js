@@ -10,8 +10,7 @@ export const showModal=()=>{
 
 export const hideModal=()=>{
     modal?.classList.add('hide-modal');
-
-    //TODO reset del formulario
+    form?.reset();
 }
 
 /**
@@ -35,7 +34,27 @@ export const renderModal=(element)=>{
 
     form.addEventListener('submit',(event)=>{
         event.preventDefault();
-        console.log('formulario enviado');
+        //console.log('formulario enviado');
+        const formData=new FormData(form);
+        const userLike={};
+
+        for(const [key,value] of formData){
+            //console.log(iterator);
+            if(key==='balance'){
+                userLike[key] = +value; //este más convierte el string a un número
+                continue;
+            }
+
+            if(key==='isActive'){
+                userLike[key] = (value==='on')?true:false;
+                continue;
+            }
+
+            userLike[key] = value
+        }
+        //console.log(userLike);
+        //TODO guardar usuario
+        hideModal();
     });
 
     element.append(modal);
