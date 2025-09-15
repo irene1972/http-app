@@ -24,4 +24,3 @@ export const UsersApp=async(element)=>{
     });
 
 }
-saveUser

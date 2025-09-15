@@ -1,3 +1,4 @@
+import { userModelToLocalhost } from '../mappers/user-to-localhost.mapper';
 import {User} from '../models/users';
 
 /**
@@ -5,16 +6,20 @@ import {User} from '../models/users';
  * @param {Like<User>} userLike 
  */
 export const saveUser=async(userLike)=>{
+
     const user=new User(userLike);
 
-    //TODO aquí falta un mapper
+    if(!user.firstName || !user.lastName) throw 'First & Last Name are required';
+
+    const userToSave=userModelToLocalhost(user);
+    console.log(userToSave);
 
     if(user.id){
         throw 'No implementada la actualización';
         return;
     }
 
-    const updatedUser=await createUser(user);
+    const updatedUser=await createUser(userToSave);
     return updatedUser;
 }
 
