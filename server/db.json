@@ -29,11 +29,11 @@
     },
     {
       "id": 4,
-      "isActive": false,
-      "balance": 1601.54,
+      "isActive": true,
+      "balance": 1601.5,
       "avatar": "http://placehold.it/32x32",
-      "first_name": "Henry",
-      "last_name": "Hunt",
+      "first_name": "Henry!!!",
+      "last_name": "Hunt!!!",
       "gender": "male"
     },
     {
